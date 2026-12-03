@@ -1,0 +1,6 @@
+{
+  "name": "Hội nghị Toàn quốc về hoàn thiện hệ thống vị trí việc làm trong hệ thống chính trị",
+  "description": "Trang thông tin tổng hợp Hội nghị Toàn quốc về hoàn thiện hệ thống vị trí việc làm trong hệ thống chính trị gắn với xây dựng đội ngũ cán bộ và quản lý biên chế.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
