@@ -112,6 +112,24 @@
       animation: floatDown 2.2s ease-in-out infinite;
     }
 
+    /* Hiệu ứng đồ họa nhẹ ở nền Hero */
+    @keyframes heroGlowPulse {
+      0%, 100% { opacity: 0.28; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.03); }
+    }
+    @keyframes heroRingSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hero-glow-pulse {
+      animation: heroGlowPulse 7s ease-in-out infinite;
+    }
+    .hero-ring-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heroRingSpin 90s linear infinite;
+    }
+
     /* Ẩn thanh cuộn ngang cho thanh điều hướng trên điện thoại */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -137,91 +155,138 @@
   <!-- =======================================================================
        PHẦN HERO (MỞ ĐẦU TRÀN MÀN HÌNH)
        ======================================================================= -->
-  <header id="hero" class="relative w-full aspect-video min-h-[540px] flex items-end justify-center overflow-hidden bg-crimson-deep">
-    <!--
-      HƯỚNG DẪN THAY ẢNH NỀN HERO:
-      Thay đổi đường dẫn thuộc tính src="./public/hero-bg.jpg" bên dưới bằng đường dẫn ảnh thực tế của bạn.
-    -->
-    <img src="/hero-bg.jpg.jpg" onerror="this.onerror=null;this.src='./public/hero-bg.jpg.jpg';" alt="Hội nghị Toàn quốc về hoàn thiện hệ thống vị trí việc làm trong hệ thống chính trị" class="absolute inset-0 w-full h-full object-cover object-[40%_35%]">
+  <header id="hero" class="relative w-full aspect-[16/7] min-h-[420px] flex items-center justify-center overflow-hidden bg-[#7F1D1D]">
+    <!-- Lớp nền bìa đỏ thẫm chuyển sắc rạng rỡ, chiều sâu sang trọng và ánh sáng nhẹ -->
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 50% 48%, #E11D2E 0%, #B91C1C 44%, #8E131D 78%, #680D15 100%);">
+      <div class="absolute inset-0 hero-glow-pulse" style="background: radial-gradient(circle at 50% 50%, rgba(252, 211, 77, 0.24) 0%, rgba(245, 158, 11, 0.08) 40%, transparent 72%), linear-gradient(125deg, rgba(255,255,255,0.06) 0%, transparent 30%, rgba(252,211,77,0.06) 52%, transparent 74%, rgba(255,255,255,0.04) 100%);"></div>
+    </div>
 
-    <!-- Lớp phủ chuyển sắc đỏ son - đỏ tươi rạng rỡ để làm nổi bật chữ trắng và vàng -->
-    <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(200, 30, 43, 0.88) 0%, rgba(220, 38, 38, 0.82) 55%, rgba(185, 28, 28, 0.88) 100%);"></div>
-
-    <!-- Họa tiết SVG báo chí chính luận: tia sáng tỏa nhẹ dạng hình học và khung vàng đồng đối xứng -->
-    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <!-- Họa tiết SVG báo chí chính luận: lưới chấm nhẹ, tia sáng tỏa tâm, hoa văn cách điệu và vòng tròn đồng tâm -->
+    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-40" viewBox="0 0 1440 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <radialGradient id="heroGlow" cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stop-color="#F5B700" stop-opacity="0.45"></stop>
+        <pattern id="heroDots" width="32" height="32" patternUnits="userSpaceOnUse">
+          <circle cx="16" cy="16" r="1" fill="#FDE68A" fill-opacity="0.22"></circle>
+        </pattern>
+        <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FCD34D" stop-opacity="0.4"></stop>
+          <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.14"></stop>
           <stop offset="100%" stop-color="#F5B700" stop-opacity="0"></stop>
         </radialGradient>
+        <radialGradient id="heroSideGlowL" cx="14%" cy="50%" r="28%">
+          <stop offset="0%" stop-color="#FCD34D" stop-opacity="0.16"></stop>
+          <stop offset="100%" stop-color="#FCD34D" stop-opacity="0"></stop>
+        </radialGradient>
+        <radialGradient id="heroSideGlowR" cx="86%" cy="50%" r="28%">
+          <stop offset="0%" stop-color="#FCD34D" stop-opacity="0.16"></stop>
+          <stop offset="100%" stop-color="#FCD34D" stop-opacity="0"></stop>
+        </radialGradient>
       </defs>
-      <circle cx="720" cy="410" r="520" fill="url(#heroGlow)"></circle>
-      <!-- Tia sáng hình học tỏa nhẹ -->
-      <g stroke="#D4AF37" stroke-width="0.75" stroke-opacity="0.35">
-        <line x1="720" y1="410" x2="720" y2="-100"></line>
-        <line x1="720" y1="410" x2="1180" y2="-40"></line>
-        <line x1="720" y1="410" x2="1520" y2="210"></line>
-        <line x1="720" y1="410" x2="1520" y2="610"></line>
-        <line x1="720" y1="410" x2="1180" y2="960"></line>
-        <line x1="720" y1="410" x2="720" y2="1000"></line>
-        <line x1="720" y1="410" x2="260" y2="960"></line>
-        <line x1="720" y1="410" x2="-80" y2="610"></line>
-        <line x1="720" y1="410" x2="-80" y2="210"></line>
-        <line x1="720" y1="410" x2="260" y2="-40"></line>
+      <rect width="1440" height="630" fill="url(#heroDots)"></rect>
+      <rect width="1440" height="630" fill="url(#heroSideGlowL)"></rect>
+      <rect width="1440" height="630" fill="url(#heroSideGlowR)"></rect>
+      <circle cx="720" cy="315" r="440" fill="url(#heroGlow)"></circle>
+      <!-- Tia sáng hình học tỏa nhẹ từ tâm -->
+      <g stroke="#FCD34D" stroke-width="0.85" stroke-opacity="0.28">
+        <line x1="720" y1="315" x2="720" y2="-80"></line>
+        <line x1="720" y1="315" x2="1120" y2="-60"></line>
+        <line x1="720" y1="315" x2="1520" y2="110"></line>
+        <line x1="720" y1="315" x2="1520" y2="520"></line>
+        <line x1="720" y1="315" x2="1120" y2="690"></line>
+        <line x1="720" y1="315" x2="720" y2="710"></line>
+        <line x1="720" y1="315" x2="320" y2="690"></line>
+        <line x1="720" y1="315" x2="-80" y2="520"></line>
+        <line x1="720" y1="315" x2="-80" y2="110"></line>
+        <line x1="720" y1="315" x2="320" y2="-60"></line>
       </g>
-      <!-- Vòng tròn đồng tâm tinh tế -->
-      <circle cx="720" cy="410" r="280" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6 8" stroke-opacity="0.45"></circle>
-      <circle cx="720" cy="410" r="410" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-opacity="0.3"></circle>
+      <!-- Vòng tròn đồng tâm xoay nhẹ và đường cung trang trí hai bên -->
+      <g class="hero-ring-spin">
+        <circle cx="720" cy="315" r="245" fill="none" stroke="#FCD34D" stroke-width="1" stroke-dasharray="6 9" stroke-opacity="0.42"></circle>
+        <circle cx="720" cy="315" r="355" fill="none" stroke="#FEF3C7" stroke-width="0.8" stroke-dasharray="3 10" stroke-opacity="0.3"></circle>
+      </g>
+      <circle cx="720" cy="315" r="460" fill="none" stroke="#FCD34D" stroke-width="0.7" stroke-opacity="0.22"></circle>
+      <!-- Họa tiết cánh sen / ngôi sao tám cánh mờ nhẹ ở hai cánh -->
+      <g fill="none" stroke="#FCD34D" stroke-width="1" stroke-opacity="0.24">
+        <path d="M 140 160 Q 220 315 140 470"></path>
+        <path d="M 110 205 Q 175 315 110 425"></path>
+        <path d="M 1300 160 Q 1220 315 1300 470"></path>
+        <path d="M 1330 205 Q 1265 315 1330 425"></path>
+      </g>
+      <!-- Điểm sáng nhỏ nhẹ cân đối hai bên -->
+      <g fill="#FEF3C7" fill-opacity="0.55">
+        <circle cx="195" cy="185" r="2.5"></circle>
+        <circle cx="245" cy="445" r="2"></circle>
+        <circle cx="1245" cy="185" r="2.5"></circle>
+        <circle cx="1195" cy="445" r="2"></circle>
+      </g>
     </svg>
 
     <!-- Đường kẻ khung vàng đồng đối xứng -->
-    <div class="absolute inset-4 sm:inset-8 border border-brass/35 pointer-events-none">
-      <div class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-brass"></div>
-      <div class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-brass"></div>
-      <div class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-brass"></div>
-      <div class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-brass"></div>
+    <div class="absolute inset-4 sm:inset-7 border border-brass/40 pointer-events-none">
+      <div class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-brass-bright"></div>
+      <div class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-brass-bright"></div>
+      <div class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-brass-bright"></div>
+      <div class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-brass-bright"></div>
     </div>
 
-    <!-- Nội dung Hero: CHỈ HIỂN THỊ TIÊU ĐỀ CHÍNH -->
-    <div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 pt-16 sm:pt-20 pb-8 sm:pb-12 lg:pb-14 xl:pb-20 2xl:pb-32 text-center flex flex-col items-center">
+    <!-- Nội dung Hero: CĂN GIỮA TIÊU ĐỀ CHÍNH -->
+    <div class="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 py-8 sm:py-10 xl:py-12 text-center flex flex-col items-center">
       <!-- Họa tiết thanh ngang vàng nắng trên đỉnh -->
-      <div class="flex items-center gap-5 mb-4 sm:mb-6 2xl:mb-8 hero-stagger">
+      <div class="flex items-center gap-5 mb-3 sm:mb-4 2xl:mb-6 hero-stagger">
         <span class="h-[2px] w-16 sm:w-24 2xl:w-32 bg-brass-bright"></span>
-        <svg class="w-6 h-6 2xl:w-7 2xl:h-7 text-brass-bright" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 2xl:w-7 2xl:h-7 text-brass-bright" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"></polygon>
         </svg>
         <span class="h-[2px] w-16 sm:w-24 2xl:w-32 bg-brass-bright"></span>
       </div>
 
       <!-- Tiêu đề phân cấp to nhỏ logic và xuống dòng có nhịp điệu -->
-      <h1 class="hero-stagger font-editorial text-white w-full flex flex-col items-center gap-1.5 sm:gap-2.5 xl:gap-3 2xl:gap-4 drop-shadow-md">
-        <span class="font-sans font-extrabold text-base sm:text-xl lg:text-2xl xl:text-[2rem] 2xl:text-[2.25rem] tracking-[0.18em] text-brass-bright uppercase leading-tight">
-          HỘI NGHỊ TOÀN QUỐC
+      <h1 class="hero-stagger font-editorial text-white w-full flex flex-col items-center gap-1 lg:gap-1.5 xl:gap-2.5 2xl:gap-3 drop-shadow-md">
+        <span class="font-sans font-extrabold text-sm sm:text-lg lg:text-xl xl:text-[1.5rem] 2xl:text-[1.8rem] tracking-[0.15em] text-brass-bright uppercase leading-tight">
+          MỘT SỐ CHỈ ĐẠO QUAN TRỌNG CỦA
         </span>
-        <span class="font-bold text-base sm:text-xl lg:text-2xl xl:text-[1.75rem] 2xl:text-[1.85rem] text-white/95 tracking-wide leading-snug">
+        <span class="font-extrabold text-xl sm:text-2xl lg:text-[1.85rem] xl:text-[2.3rem] 2xl:text-[2.85rem] text-white leading-tight tracking-tight">
+          TỔNG BÍ THƯ, CHỦ TỊCH NƯỚC
+        </span>
+        <span class="font-black text-3xl sm:text-5xl lg:text-[3rem] xl:text-[3.7rem] 2xl:text-[4.4rem] text-white leading-[1.06] tracking-tight py-0.5">
+          TÔ LÂM
+        </span>
+        <span class="font-sans font-extrabold text-xl sm:text-3xl lg:text-[2.15rem] xl:text-[2.75rem] 2xl:text-[3.35rem] text-brass-soft tracking-[0.07em] leading-normal mt-1 sm:mt-1.5">
           VỀ HOÀN THIỆN HỆ THỐNG
         </span>
-        <span class="font-black text-3xl sm:text-5xl lg:text-[3.5rem] xl:text-[4.25rem] 2xl:text-[5.25rem] text-white leading-[1.08] tracking-tight py-1.5 xl:py-2.5 px-3 border-b-4 border-brass-bright">
+        <span class="font-sans font-extrabold text-xl sm:text-3xl lg:text-[2.15rem] xl:text-[2.75rem] 2xl:text-[3.35rem] text-brass-soft tracking-[0.07em] leading-normal mt-0.5 sm:mt-1">
           VỊ TRÍ VIỆC LÀM
-        </span>
-        <span class="font-extrabold text-xl sm:text-3xl lg:text-[2.2rem] xl:text-[2.65rem] 2xl:text-[3.1rem] text-white tracking-tight leading-tight mt-1">
-          TRONG HỆ THỐNG CHÍNH TRỊ
-        </span>
-        <span class="font-sans font-bold text-sm sm:text-lg lg:text-xl xl:text-[1.4rem] 2xl:text-[1.6rem] text-brass-soft tracking-wide leading-relaxed max-w-5xl mt-1">
-          GẮN VỚI XÂY DỰNG ĐỘI NGŨ CÁN BỘ VÀ QUẢN LÝ BIÊN CHẾ
         </span>
       </h1>
 
       <!-- Đường phân cách cân đối bên dưới -->
-      <div class="hero-stagger w-40 sm:w-52 2xl:w-64 h-[2px] bg-gradient-to-r from-transparent via-brass-bright to-transparent mt-5 sm:mt-7 2xl:mt-9"></div>
+      <div class="hero-stagger w-40 sm:w-52 2xl:w-64 h-[2px] bg-gradient-to-r from-transparent via-brass-bright to-transparent mt-4 xl:mt-6 2xl:mt-8"></div>
     </div>
   </header>
 
   <main>
     <!-- ===================================================================
+         HÌNH ẢNH TỔNG BÍ THƯ, CHỦ TỊCH NƯỚC TÔ LÂM CHỦ TRÌ HỘI NGHỊ
+         =================================================================== -->
+    <section id="anh-chi-dao" class="bg-white pt-8 sm:pt-10 pb-2">
+      <div class="max-w-content mx-auto px-4 sm:px-6">
+        <figure class="rounded-2xl overflow-hidden border-2 border-brass/50 shadow-md bg-cream">
+          <img
+            src="/assets/aistudio/tbttolam_a69326d0.jpg"
+            onerror="this.onerror=null;this.src='./public/assets/aistudio/tbttolam_a69326d0.jpg';"
+            alt="Tổng Bí thư, Chủ tịch nước Tô Lâm chủ trì Hội nghị"
+            class="w-full aspect-[16/10] object-cover object-[50%_22%] block"
+          >
+          <figcaption class="px-5 py-3 bg-cream/80 border-t border-brass/30 text-center text-xs sm:text-sm font-medium italic text-ink-secondary">
+            Tổng Bí thư, Chủ tịch nước Tô Lâm chủ trì Hội nghị toàn quốc về hoàn thiện hệ thống vị trí việc làm trong hệ thống chính trị gắn với xây dựng đội ngũ cán bộ và quản lý biên chế.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
          SAPO MỞ ĐẦU HỘI NGHỊ
          =================================================================== -->
-    <section id="sapo" class="bg-white border-b border-brass/30 py-8 sm:py-10">
+    <section id="sapo" class="bg-white border-b border-brass/30 pt-5 sm:pt-6 pb-8 sm:pb-10">
       <div class="max-w-content mx-auto px-4 sm:px-6">
         <div class="bg-cream/70 border border-brass/30 border-l-4 border-l-crimson rounded-r-2xl px-6 sm:px-8 py-5 sm:py-6 shadow-sm">
           <p class="font-editorial font-bold text-base sm:text-lg md:text-[1.125rem] text-ink-primary leading-[1.85]">
@@ -239,11 +304,6 @@
 
         <!-- Tiêu đề mục -->
         <div class="reveal-up text-center max-w-4xl mx-auto">
-          <div class="inline-flex items-center gap-3 mb-4">
-            <span class="h-[2px] w-8 sm:w-12 bg-brass"></span>
-            <span class="inline-block text-xs font-black uppercase tracking-[0.2em] text-white bg-crimson px-4 py-1.5 rounded-full border-2 border-brass-bright shadow-sm">Phần mở đầu</span>
-            <span class="h-[2px] w-8 sm:w-12 bg-brass"></span>
-          </div>
           <h2 class="font-editorial font-black text-2xl sm:text-4xl text-crimson-dark tracking-tight leading-[1.45] sm:leading-[1.45] flex flex-col items-center gap-1.5">
             <span>TỔNG QUAN HỘI NGHỊ</span>
             <span class="text-brass">VÀ THỰC TRẠNG</span>
@@ -367,24 +427,92 @@
           </div>
         </div>
 
-        <!-- 4. Định hướng nổi bật dẫn vào 5 nhiệm vụ trọng tâm -->
-        <div class="reveal-up">
-          <div class="rounded-2xl bg-gradient-to-r from-crimson-dark via-crimson to-crimson-light p-6 sm:p-8 text-white shadow-md border border-brass/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-xl bg-brass/20 border border-brass/50 text-brass-bright flex items-center justify-center shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="flag" class="lucide lucide-flag w-6 h-6"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path></svg>
-              </div>
-              <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-brass-bright block mb-1">Định hướng</span>
-                <p class="font-editorial font-bold text-lg sm:text-xl leading-snug">
-                  Để thực hiện tốt các Kết luận số 107, 123 và 131 của Bộ Chính trị, tập trung vào 5 nhiệm vụ trọng tâm.
-                </p>
-              </div>
-            </div>
-            
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BANNER TOÀN MÀN HÌNH: 5 NHIỆM VỤ TRỌNG TÂM (NỀN ĐỎ ĐẶC BIỆT)
+         =================================================================== -->
+    <section id="nam-nhiem-vu-banner" class="relative w-full overflow-hidden py-14 sm:py-20 border-y-4 border-brass-bright shadow-lg" style="background: radial-gradient(ellipse at 50% 45%, #E11D2E 0%, #B91C1C 42%, #88131B 76%, #5C0A11 100%);">
+      <!-- Lớp đồ họa nền đỏ đặc biệt: lưới tọa độ ánh vàng, hào quang trung tâm, tia sáng tỏa và vòng tròn đồng tâm -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="redBannerGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FDE68A" stroke-width="0.75" stroke-opacity="0.14"></path>
+            <circle cx="18" cy="18" r="1.2" fill="#FCD34D" fill-opacity="0.18"></circle>
+          </pattern>
+          <radialGradient id="redCenterAura" cx="50%" cy="50%" r="48%">
+            <stop offset="0%" stop-color="#FCD34D" stop-opacity="0.38"></stop>
+            <stop offset="48%" stop-color="#F59E0B" stop-opacity="0.14"></stop>
+            <stop offset="100%" stop-color="#5C0A11" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="260" fill="url(#redBannerGrid)"></rect>
+        <rect width="1440" height="260" fill="url(#redCenterAura)"></rect>
+
+        <!-- Tia sáng tỏa tâm đối xứng -->
+        <g stroke="#FCD34D" stroke-width="1.1" stroke-opacity="0.22">
+          <line x1="720" y1="130" x2="720" y2="-40"></line>
+          <line x1="720" y1="130" x2="1080" y2="-40"></line>
+          <line x1="720" y1="130" x2="1440" y2="20"></line>
+          <line x1="720" y1="130" x2="1440" y2="240"></line>
+          <line x1="720" y1="130" x2="1080" y2="300"></line>
+          <line x1="720" y1="130" x2="720" y2="300"></line>
+          <line x1="720" y1="130" x2="360" y2="300"></line>
+          <line x1="720" y1="130" x2="0" y2="240"></line>
+          <line x1="720" y1="130" x2="0" y2="20"></line>
+          <line x1="720" y1="130" x2="360" y2="-40"></line>
+        </g>
+
+        <!-- Vòng tròn đồng tâm trung tâm và đường cung hai bên -->
+        <g fill="none">
+          <circle cx="720" cy="130" r="195" stroke="#FCD34D" stroke-width="1.5" stroke-dasharray="7 7" stroke-opacity="0.35"></circle>
+          <circle cx="720" cy="130" r="280" stroke="#FEF3C7" stroke-width="1.5" stroke-opacity="0.28"></circle>
+          <circle cx="720" cy="130" r="365" stroke="#FCD34D" stroke-width="1" stroke-dasharray="4 8" stroke-opacity="0.22"></circle>
+        </g>
+
+        <!-- Họa tiết kim cương vàng đồng hai cánh -->
+        <g fill="#FCD34D" fill-opacity="0.1" stroke="#FCD34D" stroke-opacity="0.3" stroke-width="1.3">
+          <polygon points="140,130 210,60 280,130 210,200"></polygon>
+          <polygon points="168,130 210,88 252,130 210,172" fill="#FEF3C7" fill-opacity="0.16"></polygon>
+          <polygon points="1160,130 1230,60 1300,130 1230,200"></polygon>
+          <polygon points="1188,130 1230,88 1272,130 1230,172" fill="#FEF3C7" fill-opacity="0.16"></polygon>
+        </g>
+        <g stroke="#FEF3C7" stroke-width="1.5" stroke-opacity="0.32" fill="none">
+          <path d="M 55 24 Q 115 130 55 236"></path>
+          <path d="M 1385 24 Q 1325 130 1385 236"></path>
+        </g>
+      </svg>
+
+      <!-- Khung viền vàng đồng đối xứng phía trong -->
+      <div class="absolute inset-x-4 inset-y-3 sm:inset-x-8 border border-brass-bright/40 pointer-events-none">
+        <div class="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-brass-bright"></div>
+        <div class="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-brass-bright"></div>
+        <div class="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-brass-bright"></div>
+        <div class="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-brass-bright"></div>
+      </div>
+
+      <!-- Tiêu đề lớn đặc biệt nét đậm: 5 NHIỆM VỤ TRỌNG TÂM -->
+      <div class="relative z-10 max-w-content mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
+        <!-- Dải 5 ngôi sao tượng trưng cho 5 nhiệm vụ -->
+        <div class="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-5">
+          <span class="h-[2px] w-14 sm:w-28 bg-brass-bright/80"></span>
+          <div class="flex items-center gap-1.5 sm:gap-2 text-brass-bright">
+            <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"></polygon></svg>
+            <svg class="w-4 h-4 opacity-95" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"></polygon></svg>
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"></polygon></svg>
+            <svg class="w-4 h-4 opacity-95" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"></polygon></svg>
+            <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"></polygon></svg>
           </div>
+          <span class="h-[2px] w-14 sm:w-28 bg-brass-bright/80"></span>
         </div>
 
+        <h2 class="font-editorial font-black uppercase tracking-tight flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-5">
+          <span class="font-editorial font-black text-7xl sm:text-8xl md:text-[6.75rem] leading-none text-brass-bright drop-shadow-[0_4px_12px_rgba(69,10,10,0.65)]">5</span>
+          <span class="font-editorial font-black text-4xl sm:text-5xl md:text-[3.75rem] lg:text-[4.15rem] leading-[1.12] text-white tracking-[0.04em] drop-shadow-[0_4px_10px_rgba(69,10,10,0.6)]">NHIỆM VỤ TRỌNG TÂM</span>
+        </h2>
+
+        <div class="w-56 sm:w-80 h-[3px] bg-gradient-to-r from-transparent via-brass-bright to-transparent mt-5"></div>
       </div>
     </section>
 
@@ -520,7 +648,7 @@
         <div class="reveal-up">
           <div class="mb-6">
             <p class="text-ink-primary text-lg sm:text-xl font-semibold leading-relaxed">
-              Việc rà soát phải đi từ cơ sở, có hướng dẫn thống nhất từ Trung ương và tính đến điều kiện từng địa bàn. Ví dụ:
+              Việc rà soát phải đi từ cơ sở, có hướng dẫn thống nhất từ Trung ương và tính đến điều kiện từng địa bàn. 
             </p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
@@ -529,7 +657,7 @@
                 <div class="w-11 h-11 rounded-xl bg-crimson text-white flex items-center justify-center">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-5 h-5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
                 </div>
-                <span class="px-3.5 py-1 rounded-full bg-crimson text-white text-sm font-bold uppercase tracking-wide">Thí điểm mô hình</span>
+                <span class="px-3.5 py-1 rounded-full bg-crimson text-white text-sm font-bold uppercase tracking-wide">Ví dụ</span>
               </div>
               <p class="text-ink-primary text-base sm:text-lg font-medium leading-relaxed">Hà Nội đã chia 126 xã, phường thành 4 nhóm, chọn 6 đơn vị đại diện để thử cách xác định nhu cầu nhân lực.</p>
             </div>
